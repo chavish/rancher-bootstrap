@@ -1,0 +1,10 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: rancher
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    hostname: "rancher.10.0.4.200.sslip.io"
+    bootstrapPassword: "admin"
+    replicas: 3

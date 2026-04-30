@@ -1,0 +1,20 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  namespace: kube-system
+  name: kube-vip
+spec:
+  targetNamespace: kube-system
+  insecureSkipTLSVerify: true
+  repo: https://kube-vip.github.io/helm-charts/
+  chart: kube-vip
+  valuesContent: |-
+    image:
+      repository: ghcr.io/kube-vip/kube-vip
+    config:
+      address: 10.0.4.200
+    env:
+      vip_interface: enp1s0
+      cp_enable: "true"
+      lb_enable: "false"
+      vip_leaderelection: "true"
