@@ -2,7 +2,7 @@
 
 This repo leverages the [RKE2 Ansible playbook](https://github.com/ranchergovernment/rke2-ansible). The RKE2 Ansible playbook is a powerful, idempotent tool for deploying RKE2.
 
-The goal of this repo is to make installing RKE2 and Rancher easier during onboarding, and to provide some insight into the tooling new RGS engineers will work with everyday. Hopefully, it also represents the another step towards a standardized deployment model RGS Engineers can use for consistent, repeatable results. 
+The goal of this repo is to make installing RKE2 and Rancher easier during onboarding, and to provide some insight into the tooling new RGS engineers will work with everyday. Hopefully, it also represents another step towards a standardized deployment model RGS Engineers can use for consistent, repeatable results. 
 
 ## TL;DR
 
