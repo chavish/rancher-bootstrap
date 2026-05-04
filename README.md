@@ -8,7 +8,7 @@ The goal of this repo is to make installing RKE2 and Rancher easier during onboa
 
 1. Update `cluster_config/hosts.ini` with the IPs of your VMs. Optionally, update `uninstall.sh` with your IPs of your VMs.
 1. Update `cluster_config/group_all.yaml` with appropriate values. This will include the `rke2_install_version` variable, and the `tls-san` section of RKE2's `config.yaml` file. 
-1. Update `manifests/00-kube-vip.yaml` with an IP address available in your subnet, (e.g. 10.7.2.0/24 in the rancher.lab). 
+1. Update `manifests/00-kube-vip.yaml` with an IP address available in your subnet. 
 1. Run `build.sh`
 
 ## Under the Hood
