@@ -36,7 +36,7 @@ The playbook is a powerful, extensible way to install RKE2 and any number of oth
 
 This directory contains your post-deploy manifests. These manifests are installed immediately after RKE2 is installed and running on the target system(s). `cluster_config/group_all.yaml` defines where these manifests are. 
 
-* `00-kube-vip.yaml` - Installs [Kube-Vip](https://kube-vip.io/): Kube-Vip bind a VIP (virtual IP) to an interface in your cluster. The virtual IP can act as both a loadbalancer and fixed registration address for high availability (HA) kubernetes.
+* `00-kube-vip.yaml` - Installs [Kube-Vip](https://kube-vip.io/): Kube-Vip binds a VIP (virtual IP) to an interface on one of the nodes in your cluster. The virtual IP can act as both a loadbalancer and fixed registration address for high availability (HA) kubernetes.
 * `10-cert-manager.yaml` - Installs [Cert-Manager](https://cert-manager.io/): Cert-Manager is certificate controller for Kubernetes. In our case, it is responsible for generating the self-signed certificates Rancher will require.
 * `20-rancher.yaml` - Defines the version of Rancher you will install and from where you will install it. 
 * `21-rancher-values.yaml` - Essentially, the `values.yaml` of our Rancher deployment. Here we use [sslip.io](https://sslip.io/) to give rancher a FQDN.
