@@ -13,7 +13,7 @@ The goal of this repo is to make installing RKE2 and Rancher easier during onboa
 
 ## Under the Hood
 
-`build.sh` copies the configuration files (in `cluster_config/`) and the post-deploy manifests (in `manifets/`) to the appropriate places in the RKE2 Ansible playbook. When all of the files are in place, it runs the `ansible-playbook` command to trigger the full deployment. The playbook is idempotent. This means if you encounter a problem, you can make a fix in the configuration and re-run `build.sh` without issue. This also allows to easily update RKE2 and Rancher versions.
+`build.sh` copies the configuration files (in `cluster_config/`) and the post-deploy manifests (in `manifests/`) to the appropriate places in the RKE2 Ansible playbook. When all of the files are in place, it runs the `ansible-playbook` command to trigger the full deployment. The playbook is idempotent. This means if you encounter a problem, you can make a fix in the configuration and re-run `build.sh` without issue. This also allows you to easily update RKE2 and Rancher versions with 0 expected downtime.
 
 ## The Playbook
 
@@ -30,11 +30,11 @@ The playbook is a powerful, extensible way to install RKE2 and any number of oth
 * `group_all.yaml` - Defines the Group Variables for the Ansible playbook. This file has some important variables:
   * `rke2_install_version` - Defines the RKE2 version to install.
   * `rke2_manifest_config_post_run_directory` - Where the post-deploy manifests reside. 
-  * `cluster_rke2_config` - Essentially defines RKE2's `config.yaml` file. 
+  * `cluster_rke2_config` - Essentially, this section defines RKE2's `config.yaml` [file](https://docs.rke2.io/install/configuration). 
 
 ## The Manifests Directory
 
-This directory contains your post-deploy manifests. These manifests are installed immediately after RKE2 is installed and running on the system(s). `cluster_config/group_all.yaml` defines where these manifests are. 
+This directory contains your post-deploy manifests. These manifests are installed immediately after RKE2 is installed and running on the target system(s). `cluster_config/group_all.yaml` defines where these manifests are. 
 
 * `00-kube-vip.yaml` - Installs [Kube-Vip](https://kube-vip.io/): Kube-Vip bind a VIP (virtual IP) to an interface in your cluster. The virtual IP can act as both a loadbalancer and fixed registration address for high availability (HA) kubernetes.
 * `10-cert-manager.yaml` - Installs [Cert-Manager](https://cert-manager.io/): Cert-Manager is certificate controller for Kubernetes. In our case, it is responsible for generating the self-signed certificates Rancher will require.
