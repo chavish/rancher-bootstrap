@@ -1,11 +1,41 @@
 # group_vars/all.yml
 ---
-rke2_install_version: v1.34.6+rke2r3
+rke2_install_version: v1.35.4+rke2r1
 
 rke2_manifest_config_post_run_directory: "{{ playbook_dir }}/../deploy-ready/manifests"
+rke2_pod_security_admission_config_file_path: "{{ playbook_dir }}/../deploy-ready/pod-security-admission-config.yaml"
+rke2_audit_policy_config_file_path: "{{ playbook_dir }}/../deploy-ready/audit-policy.yaml"
 
 cluster_rke2_config:
+  selinux: true
+  secrets-encryption: true
+  write-kubeconfig-mode: "0640"
+  profile: "cis"
   ingress-controller: "traefik"
+  pod-security-admission-config-file: "/etc/rancher/rke2/rke2-pss.yaml"
+  kubelet-arg:
+    - "protect-kernel-defaults=true"
+    - "read-only-port=0"
+    - "authorization-mode=Webhook"
+    - "streaming-connection-idle-timeout=5m"
+  kube-controller-manager-arg:
+    - "bind-address=127.0.0.1"
+    - "use-service-account-credentials=true"
+    - "tls-min-version=VersionTLS12"
+    - "tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+  kube-scheduler-arg: 
+    - "tls-min-version=VersionTLS12"
+    - "tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+  kube-apiserver-arg: 
+    - "tls-min-version=VersionTLS12"
+    - "tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+    - "authorization-mode=RBAC,Node"
+    - "anonymous-auth=false"
+    - "audit-log-mode=blocking-strict"
+    - "audit-log-maxage=30"
+    - "admission-control-config-file=/etc/rancher/rke2/rke2-pss.yaml"
   tls-san:
-    - "10.0.4.200"
-    - "rancher.10.0.4.200.sslip.io" 
+    - "10.0.4.199"
+    - "rancher.10.0.4.199.sslip.io"
+
+

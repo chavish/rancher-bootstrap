@@ -26,5 +26,8 @@ mkdir -p ${ansible_path}/deploy-ready/installer
 cp ${config_path}/group_all.yaml ${ansible_path}/inventory/${cluster_name}/group_vars/all.yaml
 cp ${config_path}/hosts.ini ${ansible_path}/inventory/${cluster_name}/hosts.yml
 cp ${manifest_path}/*.yaml ${ansible_path}/deploy-ready/manifests/
+cp ${config_path}/pod-security-admission-config.yaml ${ansible_path}/deploy-ready/pod-security-admission-config.yaml
+cp ${config_path}/audit-policy.yaml ${ansible_path}/deploy-ready/audit-policy.yaml
 
 ANSIBLE_CONFIG=${ansible_path}/ansible.cfg ansible-playbook -u ${ansible_ssh_user} --key-file=${ansible_ssh_key} -i ${ansible_path}/inventory/${cluster_name}/hosts.yml ${ansible_path}/site.yml -b
+

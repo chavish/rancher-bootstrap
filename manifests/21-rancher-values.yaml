@@ -5,6 +5,6 @@ metadata:
   namespace: kube-system
 spec:
   valuesContent: |-
-    hostname: "rancher.10.0.4.200.sslip.io"
+    hostname: "rancher.10.0.4.199.sslip.io"
     bootstrapPassword: "admin"
     replicas: 3
