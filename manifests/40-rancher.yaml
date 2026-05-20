@@ -1,0 +1,19 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  namespace: kube-system
+  name: rancher
+spec:
+  targetNamespace: cattle-system
+  createNamespace: true
+  insecureSkipTLSVerify: true
+  chart: oci://harbor.lan/rancher/hauler/rancher
+  version: 2.14.1
+  repoCAConfigMap:
+    name: harbor-dot-lan-ca
+  dockerRegistrySecret:
+    name: private-registry-creds
+  valuesContent: |-
+    hostname: "rancher.10.0.4.199.sslip.io"
+    bootstrapPassword: "admin"
+    replicas: 3
